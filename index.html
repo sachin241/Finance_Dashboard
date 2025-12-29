@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Finance Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Finance Dashboard</h1>
+  </header>
+  <section class="form-section">
+  <h2>Add Expense</h2>
+  <form id="expenseForm">
+    <input type="text" id="category" placeholder="Category (e.g. Food)" required />
+    <input type="number" id="amount" placeholder="Amount" required />
+    <input type="date" id="date" required />
+    <input type="text" id="description" placeholder="Description" />
+    <button type="submit">Add Expense</button>
+  </form>
+    </section>
+
+  <main class="dashboard">
+    <section class="chart-box">
+      <h2>Income vs Expenses</h2>
+      <canvas id="lineChart"></canvas>
+    </section>
+
+    <section class="chart-box">
+      <h2>Spending by Category</h2>
+      <canvas id="barChart"></canvas>
+    </section>
+
+    <section class="chart-box">
+      <h2>Expenses Breakdown</h2>
+      <canvas id="pieChart"></canvas>
+    </section>
+
+    <section class="chart-box">
+      <h2>Monthly Spending</h2>
+      <canvas id="stackedBarChart"></canvas>
+    </section>
+
+    <section class="chart-box">
+      <h2>Savings vs Investments</h2>
+      <canvas id="donutChart"></canvas>
+    </section>
+
+    <section class="chart-box">
+      <h2>Savings Growth</h2>
+      <canvas id="areaChart"></canvas>
+    </section>
+  </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script type="module" src="charts.js"></script>
+</body>
+</html>
