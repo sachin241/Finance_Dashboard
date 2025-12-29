@@ -1,189 +1,297 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Finance Dashboard</title>
-  <style>
-    <style>
-/* Global Reset & Theme */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: Inter, Segoe UI, Roboto, sans-serif;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O-ExTrack Dashboard</title>
+
+<style>
+
+/* =========================================================
+   Hybrid Design System → Glass + Material + Apple Minimal
+   Clean → Calm whites & neutral shadows
+   Accents → Soft gradients, subtle depth
+=========================================================*/
+
+:root{
+  --primary:#0aa5ff;
+  --primary-soft:#c8eaff;
+  --bg:#f6f8fb;
+  --card:rgba(255,255,255,0.78);
+  --glass-border:rgba(255,255,255,0.6);
+  --text:#1b1f23;
+  --muted:#7b818d;
+  --radius:18px;
+  --shadow:0 8px 28px rgba(0,0,0,.08);
 }
 
-:root {
-  --primary: #00c4cc;
-  --primary-light: #e6fcfd;
-  --bg: #f5f7fa;
-  --card: #ffffff;
-  --border: #e2e6eb;
-  --text: #1b1f23;
-  --text-light: #555;
-  --shadow: rgba(0,0,0,0.08);
+/* Universal Reset */
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Inter",sans-serif;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  display:flex;
+  height:100vh;
+  overflow:hidden;
 }
 
-body {
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.5;
+/* ======================= SIDEBAR ======================= */
+.sidebar{
+  width:250px;
+  backdrop-filter:blur(26px);
+  background:rgba(255,255,255,0.55);
+  height:100vh;
+  border-right:1px solid var(--glass-border);
+  padding:30px 24px;
+  display:flex;
+  flex-direction:column;
+  gap:40px;
+}
+.logo{
+  display:flex;align-items:center;gap:14px;
+  font-size:1.45rem;font-weight:700;
+}
+.logo-badge{
+  width:42px;height:42px;
+  background:var(--primary);
+  color:#fff;font-weight:bold;font-size:19px;
+  border-radius:14px;
+  display:flex;justify-content:center;align-items:center;
+  box-shadow:0 4px 10px rgba(0,0,0,.12);
 }
 
-/* Header */
-header {
-  background: var(--primary);
-  color: #000;
-  text-align: center;
-  padding: 28px 0;
-  font-size: 2rem;
-  font-weight: 700;
-  letter-spacing: 1px;
-  box-shadow: 0 2px 10px var(--shadow);
+/* Nav */
+.nav a{
+  display:block;
+  padding:12px 16px;
+  border-radius:10px;
+  margin-bottom:8px;
+  font-weight:500;
+  text-decoration:none;
+  color:var(--muted);
+  transition:.25s;
+}
+.nav a:hover,
+.nav a.active{
+  background:var(--primary);
+  color:#fff;
+  transform:translateX(6px);
 }
 
-/* Form Section */
-.form-section {
-  background: var(--card);
-  width: 90%;
-  margin: 25px auto;
-  padding: 25px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  box-shadow: 0 4px 20px var(--shadow);
+/* ======================= MAIN AREA ======================= */
+.main{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  overflow-y:auto;
 }
 
-.form-section h2 {
-  margin-bottom: 15px;
-  color: var(--text);
-  font-size: 1.4rem;
-  font-weight: 600;
+/* Top bar */
+.topbar{
+  height:68px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 36px;
+  border-bottom:1px solid #e5e9ef;
+  background:#fff;
+}
+.search{
+  background:#f1f4f8;padding:11px 14px;border-radius:10px;width:260px;
+  border:none;outline:none;font-size:.95rem;
 }
 
-#expenseForm {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
-  gap: 15px;
+/* =========================================================
+   HERO KPI SECTION
+=========================================================*/
+.hero{
+  padding:32px 42px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:22px;
+  margin-top:12px;
 }
 
-#expenseForm input {
-  padding: 12px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  font-size: 0.95rem;
-  transition: 0.2s;
+/* KPI Cards */
+.kpi{
+  background:var(--card);
+  backdrop-filter:blur(22px);
+  border:1px solid var(--glass-border);
+  padding:22px;border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  transition:.3s;
+}
+.kpi:hover{transform:translateY(-3px);}
+.kpi-title{font-size:.9rem;color:var(--muted);}
+.kpi-value{font-size:1.7rem;font-weight:700;margin-top:6px;}
+.kpi-stats{font-size:.8rem;color:var(--primary);margin-top:4px;}
+
+/* =========================================================
+   EXPENSE FORM — Glass Card Premium
+=========================================================*/
+.form-wrap{
+  margin:0 42px;margin-bottom:26px;
+  background:var(--card);
+  backdrop-filter:blur(25px);
+  padding:28px;border-radius:var(--radius);
+  border:1px solid var(--glass-border);
+  box-shadow:var(--shadow);
+}
+.form-wrap h2{
+  font-size:1.25rem;font-weight:600;margin-bottom:16px;
 }
 
-#expenseForm input:focus {
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px var(--primary-light);
-  outline: none;
+/* Floating label form */
+.field{
+  position:relative;
+}
+.field input{
+  width:100%;
+  padding:14px 12px 10px;
+  border:1px solid #d0d6e1;
+  background:rgba(255,255,255,.65);
+  border-radius:10px;
+  font-size:.95rem;
+  transition:.25s;
+}
+.field input:focus{
+  outline:none;
+  border-color:var(--primary);
+  box-shadow:0 0 0 3px rgba(10,165,255,.18);
+  background:white;
+}
+.field label{
+  position:absolute;left:12px;top:12px;
+  color:var(--muted);font-size:.85rem;
+  pointer-events:none;
+  transition:.25s;
+}
+.field input:focus + label,
+.field input:not(:placeholder-shown) + label{
+  top:-8px;left:10px;font-size:.72rem;
+  background:#fff;padding:0 4px;color:var(--primary);
 }
 
-#expenseForm button {
-  padding: 12px;
-  border: none;
-  border-radius: 8px;
-  background: var(--primary);
-  font-weight: 600;
-  cursor: pointer;
-  transition: 0.2s;
+#expenseForm{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:18px;
+}
+#expenseForm button{
+  background:var(--primary);color:#fff;border:none;
+  padding:14px;font-weight:600;border-radius:10px;
+  cursor:pointer;transition:.3s;
+}
+#expenseForm button:hover{
+  background:#0080d4;transform:translateY(-2px);
 }
 
-#expenseForm button:hover {
-  background: #00adb4;
+/* =========================================================
+   CHART GRID
+=========================================================*/
+.dashboard{
+  padding:0 42px 60px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(380px,1fr));
+  gap:30px;
 }
+.chart-box{
+  background:var(--card);
+  border:1px solid var(--glass-border);
+  backdrop-filter:blur(24px);
+  padding:26px;border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  transition:.3s;
+}
+.chart-box:hover{transform:translateY(-3px);}
+.chart-box h3{font-size:1.12rem;font-weight:600;margin-bottom:12px;}
 
-/* Dashboard */
-.dashboard {
-  width: 90%;
-  margin: auto;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(350px,1fr));
-  gap: 26px;
-  padding-bottom: 40px;
-}
+canvas{height:300px!important;width:100%!important;margin-top:8px}
 
-/* Chart Cards */
-.chart-box {
-  background: var(--card);
-  border: 1px solid var(--border);
-  padding: 22px;
-  border-radius: 12px;
-  box-shadow: 0 4px 16px var(--shadow);
-  transition: 0.25s;
-}
+/* Smooth intro */
+body{animation:fade .5s ease;}
+@keyframes fade{from{opacity:.3}to{opacity:1}}
 
-.chart-box:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 6px 24px var(--shadow);
-}
-
-.chart-box h2 {
-  margin-bottom: 14px;
-  font-size: 1.15rem;
-  font-weight: 600;
-  color: var(--text);
-}
-
-/* Charts */
-canvas {
-  width: 100%;
-  height: 320px !important;
-}
 </style>
-
-  </style>
 </head>
+
 <body>
-  <header>
-    <h1>Finance Dashboard</h1>
-  </header>
-  <section class="form-section">
-  <h2>Add Expense</h2>
-  <form id="expenseForm">
-    <input type="text" id="category" placeholder="Category (e.g. Food)" required />
-    <input type="number" id="amount" placeholder="Amount" required />
-    <input type="date" id="date" required />
-    <input type="text" id="description" placeholder="Description" />
-    <button type="submit">Add Expense</button>
-  </form>
-    </section>
 
-  <main class="dashboard">
-    <section class="chart-box">
-      <h2>Income vs Expenses</h2>
-      <canvas id="lineChart"></canvas>
-    </section>
+<!-- Sidebar -->
+<aside class="sidebar">
+  <div class="logo">
+    <div class="logo-badge">O</div>
+    O-ExTrack
+  </div>
+  <div class="nav">
+    <a class="active">Dashboard</a>
+    <a>Overview</a>
+    <a>Reports</a>
+    <a>Settings</a>
+  </div>
+</aside>
 
-    <section class="chart-box">
-      <h2>Spending by Category</h2>
-      <canvas id="barChart"></canvas>
-    </section>
 
-    <section class="chart-box">
-      <h2>Expenses Breakdown</h2>
-      <canvas id="pieChart"></canvas>
-    </section>
+<!-- Main -->
+<section class="main">
 
-    <section class="chart-box">
-      <h2>Monthly Spending</h2>
-      <canvas id="stackedBarChart"></canvas>
-    </section>
+  <div class="topbar">
+    <input type="text" class="search" placeholder="Search finance...">
+  </div>
 
-    <section class="chart-box">
-      <h2>Savings vs Investments</h2>
-      <canvas id="donutChart"></canvas>
-    </section>
+  <!-- KPI Section -->
+  <div class="hero">
+    <div class="kpi"><div class="kpi-title">Total Expenses</div><div class="kpi-value">₹ -</div><div class="kpi-stats">Live update</div></div>
+    <div class="kpi"><div class="kpi-title">Monthly Avg</div><div class="kpi-value">₹ -</div><div class="kpi-stats">Auto calc</div></div>
+    <div class="kpi"><div class="kpi-title">Categories</div><div class="kpi-value">–</div><div class="kpi-stats">Dynamic</div></div>
+    <div class="kpi"><div class="kpi-title">Savings Trend</div><div class="kpi-value">–</div><div class="kpi-stats">Chart linked</div></div>
+  </div>
 
-    <section class="chart-box">
-      <h2>Savings Growth</h2>
-      <canvas id="areaChart"></canvas>
-    </section>
-  </main>
+  <!-- Form -->
+  <div class="form-wrap">
+    <h2>Add Expense</h2>
+    <form id="expenseForm">
 
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+      <div class="field">
+        <input type="text" id="category" placeholder=" " required>
+        <label>Category</label>
+      </div>
+
+      <div class="field">
+        <input type="number" id="amount" placeholder=" " required>
+        <label>Amount</label>
+      </div>
+
+      <div class="field">
+        <input type="date" id="date" placeholder=" " required>
+        <label>Date</label>
+      </div>
+
+      <div class="field">
+        <input type="text" id="description" placeholder=" ">
+        <label>Description</label>
+      </div>
+
+      <button type="submit">Add Expense</button>
+    </form>
+  </div>
+
+  <!-- Charts -->
+  <div class="dashboard">
+    <div class="chart-box"><h3>Income vs Expenses</h3><canvas id="lineChart"></canvas></div>
+    <div class="chart-box"><h3>Spending by Category</h3><canvas id="barChart"></canvas></div>
+    <div class="chart-box"><h3>Expenses Breakdown</h3><canvas id="pieChart"></canvas></div>
+    <div class="chart-box"><h3>Monthly Spending</h3><canvas id="stackedBarChart"></canvas></div>
+    <div class="chart-box"><h3>Savings vs Investments</h3><canvas id="donutChart"></canvas></div>
+    <div class="chart-box"><h3>Savings Growth</h3><canvas id="areaChart"></canvas></div>
+  </div>
+
+</section>
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<!-- KEEP YOUR ORIGINAL JS BELOW — untouched -->
+
     <script>
     async function loadData() {
   let res = await fetch("/api/chart-data/");
