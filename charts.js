@@ -1,12 +1,21 @@
-import {
-  financeData,
-  categoryData,
-  expenseBreakdown,
-  savingsData,
-  monthlySpending,
-  savingsGrowth
-} from './data.js';
+async function loadData() {
+  let res = await fetch("/api/chart-data/");
+  let data = await res.json();
 
+  const financeData = data.financeData;
+  const categoryData = data.categoryData;
+  const expenseBreakdown = data.expenseBreakdown;
+  const savingsData = data.savingsData;
+  const monthlySpending = data.monthlySpending;
+  const savingsGrowth = data.savingsGrowth;
+
+  initCharts(financeData, categoryData, expenseBreakdown, savingsData, monthlySpending, savingsGrowth);
+}
+
+loadData();
+
+
+function initCharts(financeData, categoryData, expenseBreakdown, savingsData, monthlySpending, savingsGrowth) {
 const ctxLine = document.getElementById('lineChart').getContext('2d');
 const lineChart = new Chart(ctxLine, {
   type: 'line',
@@ -155,4 +164,5 @@ function updateCharts() {
   areaChart.data.labels = expenses.map(exp => exp.date || `Entry ${expenses.indexOf(exp)+1}`);
   areaChart.data.datasets[0].data = cumulativeSavings;
   areaChart.update();
-}
+}}
+

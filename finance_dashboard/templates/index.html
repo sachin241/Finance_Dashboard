@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Finance Dashboard</title>
+  <style>
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background-color: #f9f9f9;
+  color: #333;
+}
+.form-section {
+  background: #fff;
+  padding: 20px;
+  margin: 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+#expenseForm {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+#expenseForm input, #expenseForm button {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+#expenseForm button {
+  background-color: aqua;
+  border: none;
+  cursor: pointer;
+}
+
+header {
+  text-align: center;
+  padding: 20px;
+  background-color: aqua;
+  color: black;
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+.chart-box {
+  background-color: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.chart-box h2 {
+  margin-bottom: 10px;
+  font-size: 1.2rem;
+  color: #444;
+}
+
+canvas {
+  width: 100%;
+  height: 300px;
+}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Finance Dashboard</h1>
+  </header>
+  <section class="form-section">
+  <h2>Add Expense</h2>
+  <form id="expenseForm">
+    <input type="text" id="category" placeholder="Category (e.g. Food)" required />
+    <input type="number" id="amount" placeholder="Amount" required />
+    <input type="date" id="date" required />
+    <input type="text" id="description" placeholder="Description" />
+    <button type="submit">Add Expense</button>
+  </form>
+    </section>
+
+  <main class="dashboard">
+    <section class="chart-box">
+      <h2>Income vs Expenses</h2>
+      <canvas id="lineChart"></canvas>
+    </section>
+
+    <section class="chart-box">
+      <h2>Spending by Category</h2>
+      <canvas id="barChart"></canvas>
+    </section>
+
+    <section class="chart-box">
+      <h2>Expenses Breakdown</h2>
+      <canvas id="pieChart"></canvas>
+    </section>
+
+    <section class="chart-box">
+      <h2>Monthly Spending</h2>
+      <canvas id="stackedBarChart"></canvas>
+    </section>
+
+    <section class="chart-box">
+      <h2>Savings vs Investments</h2>
+      <canvas id="donutChart"></canvas>
+    </section>
+
+    <section class="chart-box">
+      <h2>Savings Growth</h2>
+      <canvas id="areaChart"></canvas>
+    </section>
+  </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+    async function loadData() {
+  let res = await fetch("/api/chart-data/");
+  let data = await res.json();
+
+  const financeData = data.financeData;
+  const categoryData = data.categoryData;
+  const expenseBreakdown = data.expenseBreakdown;
+  const savingsData = data.savingsData;
+  const monthlySpending = data.monthlySpending;
+  const savingsGrowth = data.savingsGrowth;
+
+  initCharts(financeData, categoryData, expenseBreakdown, savingsData, monthlySpending, savingsGrowth);
+}
+
+loadData();
+
+
+function initCharts(financeData, categoryData, expenseBreakdown, savingsData, monthlySpending, savingsGrowth) {
+const ctxLine = document.getElementById('lineChart').getContext('2d');
+const lineChart = new Chart(ctxLine, {
+  type: 'line',
+  data: {
+    labels: financeData.months,
+    datasets: [
+      {
+        label: 'Income',
+        data: financeData.income,
+        borderColor: 'blue',
+        fill: false
+      },
+      {
+        label: 'Expenses',
+        data: financeData.expenses,
+        borderColor: 'red',
+        fill: false
+      }
+    ]
+  }
+});
+
+const ctxBar = document.getElementById('barChart').getContext('2d');
+const barChart = new Chart(ctxBar, {
+  type: 'bar',
+  data: {
+    labels: categoryData.categories,
+    datasets: [{
+      label: 'Spending',
+      data: categoryData.amounts,
+      backgroundColor: ['#36A2EB', '#FF6384', '#FFCE56', '#4BC0C0', '#9966FF']
+    }]
+  }
+});
+
+const ctxPie = document.getElementById('pieChart').getContext('2d');
+const pieChart = new Chart(ctxPie, {
+  type: 'pie',
+  data: {
+    labels: expenseBreakdown.map(e => e.category),
+    datasets: [{
+      data: expenseBreakdown.map(e => e.value),
+      backgroundColor: ['#36A2EB', '#FF6384', '#FFCE56', '#4BC0C0', '#9966FF']
+    }]
+  }
+});
+
+const ctxStacked = document.getElementById('stackedBarChart').getContext('2d');
+const stackedBarChart = new Chart(ctxStacked, {
+  type: 'bar',
+  data: {
+    labels: monthlySpending.map(m => m.month),
+    datasets: [
+      {
+        label: 'Income',
+        data: monthlySpending.map(m => m.income),
+        backgroundColor: 'blue'
+      },
+      {
+        label: 'Expenses',
+        data: monthlySpending.map(m => m.expenses),
+        backgroundColor: 'red'
+      }
+    ]
+  },
+  options: {
+    scales: {
+      x: { stacked: true },
+      y: { stacked: true }
+    }
+  }
+});
+
+const ctxDonut = document.getElementById('donutChart').getContext('2d');
+const donutChart = new Chart(ctxDonut, {
+  type: 'doughnut',
+  data: {
+    labels: savingsData.labels,
+    datasets: [{
+      data: savingsData.values,
+      backgroundColor: ['red', 'blue', 'teal']
+    }]
+  }
+});
+
+const ctxArea = document.getElementById('areaChart').getContext('2d');
+const areaChart = new Chart(ctxArea, {
+  type: 'line',
+  data: {
+    labels: financeData.months,
+    datasets: [{
+      label: 'Savings Growth',
+      data: savingsGrowth,
+      fill: true,
+      backgroundColor: 'rgba(0, 200, 0, 0.2)',
+      borderColor: 'green'
+    }]
+  }
+});
+
+let expenses = JSON.parse(localStorage.getItem('expenses')) || [];
+
+document.getElementById('expenseForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+
+  const category = document.getElementById('category').value;
+  const amount = parseFloat(document.getElementById('amount').value);
+  const date = document.getElementById('date').value;
+  const description = document.getElementById('description').value;
+
+  const newExpense = { category, amount, date, description };
+  expenses.push(newExpense);
+
+  localStorage.setItem('expenses', JSON.stringify(expenses));
+
+  updateCharts();
+  e.target.reset();
+});
+
+function updateCharts() {
+  const categories = {};
+  expenses.forEach(exp => {
+    categories[exp.category] = (categories[exp.category] || 0) + exp.amount;
+  });
+
+  barChart.data.labels = Object.keys(categories);
+  barChart.data.datasets[0].data = Object.values(categories);
+  barChart.update();
+
+  pieChart.data.labels = Object.keys(categories);
+  pieChart.data.datasets[0].data = Object.values(categories);
+  pieChart.update();
+
+  lineChart.data.labels.push(expenses[expenses.length - 1].date || `Entry ${expenses.length}`);
+  lineChart.data.datasets[1].data.push(expenses[expenses.length - 1].amount);
+  lineChart.update();
+
+  const totalExpenses = expenses.reduce((sum, exp) => sum + exp.amount, 0);
+  donutChart.data.datasets[0].data[0] = totalExpenses;
+  donutChart.update();
+  let sum = 0;
+  const cumulativeSavings = expenses.map(exp => {
+    sum += exp.amount;
+    return sum;
+  });
+  areaChart.data.labels = expenses.map(exp => exp.date || `Entry ${expenses.indexOf(exp)+1}`);
+  areaChart.data.datasets[0].data = cumulativeSavings;
+  areaChart.update();
+}}
+
+</script>
+</body>
+</html>
