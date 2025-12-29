@@ -32,3 +32,7 @@ def chart_data(request):
             "values": [float(f.value) for f in SavingsGrowth.objects.all()],
         },
     })
+
+
+def dashboard_view(request):
+    return render(request, "index.html")
